@@ -20,6 +20,5 @@ public class CommentService : ICommentService
     public async Task<string> AddCommentAsync(CreateCommentRequest req)
     {
         return "Comment added successfully";
-
     }
 }

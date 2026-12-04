@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SocialMediaApplicationAPI.Data.Entities;
 
 namespace SocialMediaApplicationAPI.Data;
-
+// this is genreated by ef core scaffolding command
 public partial class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options)

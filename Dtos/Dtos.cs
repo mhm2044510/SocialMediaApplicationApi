@@ -6,10 +6,31 @@
         string ClerkId,
         string? Name
         );
+    public record CreateUserResponse(
+        string UserId,
+        string? ErrorMessage,
+        string? ErrorCode
+        );
     public record CreatePostsRequests(
-        string AuthorId,
+        Guid AuthorId,
         string? Content,
         string? Image
+        );
+    public record UpdatePostRequest(
+        Guid PostId,
+        string? Content,
+        string? Image
+
+        );
+    public record CreatePostsResponse(
+        string PostId,
+        string? ErrorCode,
+        string? ErrorMessage,
+        string? Content,
+        string? Image,
+        Guid? AuthorId,
+        DateTime? CreatedAt,
+        DateTime? UpdatedAt
         );
     public record CreateCommentRequest(
         string AuthorId,

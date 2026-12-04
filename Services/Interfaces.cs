@@ -4,13 +4,15 @@ using SocialMediaApplicationAPI.Dtos;
 namespace SocialMediaApplicationAPI.Services;
 public interface IUserService
 {
-    Task<string> CreateUserAsync(CreateUserRequest req);
+    Task<CreateUserResponse> CreateUserAsync(CreateUserRequest req);
     Task<UserDto> GetByUsernameAsync(string username);
     Task<List<UserDto>> SearchAsync(string term);
+    Task<List<UserDto>> GetAllUsersAsync();
 }
 public interface IPostService
 {
-    Task<string> CreatePostAsync(CreatePostsRequests req);
+    Task<CreatePostsResponse> UpdatePostByIdAsync(UpdatePostRequest req);
+    Task<CreatePostsResponse> CreatePostAsync(CreatePostsRequests req);
     Task<PostDto> GetPostByIdAsync(string postId);
     Task<List<PostDto>> GetPostsByUserAsync(string userId, int page, int pageSize);
     Task<bool> ToggleLikeAsync(string postId, string userId);

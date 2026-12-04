@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace SocialMediaApplicationAPI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("SocialMediaApplicationAPI/[controller]")]
     [ApiController]
     public class NotificationsController : ControllerBase
     {
