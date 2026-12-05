@@ -33,10 +33,15 @@
         DateTime? UpdatedAt
         );
     public record CreateCommentRequest(
-        string AuthorId,
-        string PostId,
+        Guid AuthorId,
+        Guid PostId,
         string Content
         );
+    public record CreateCommentResponse(
+       Guid CommentId,
+       string ErrorCode,
+       string ErrorMessage
+       );
     public record UserDto(
         string Id,
         string Username,
@@ -63,12 +68,17 @@
         string AuthorUsername
         );
     public record NotificationDto(
-        string Id,
+        Guid Id,
+        Guid UserId,
         string Type,
         bool Read,
         DateTime CreatedAt,
-        string? PostId,
-        string? CommentId,
-        string CreatorUsername
+        Guid? PostId,
+        Guid? CommentId,
+        Guid CreatorId
         );
+    public record AcceptFollowerRequest(
+    Guid UserId,
+    Guid FollowerId
+);
 }

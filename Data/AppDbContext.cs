@@ -4,9 +4,13 @@ using Microsoft.EntityFrameworkCore;
 using SocialMediaApplicationAPI.Data.Entities;
 
 namespace SocialMediaApplicationAPI.Data;
-// this is genreated by ef core scaffolding command
+
 public partial class AppDbContext : DbContext
 {
+    public AppDbContext()
+    {
+    }
+
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
@@ -25,6 +29,10 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Post> Posts { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Server=.;Database=SocialMediaApp;Trusted_Connection=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -98,6 +106,7 @@ public partial class AppDbContext : DbContext
 
             entity.HasOne(d => d.Comment).WithMany(p => p.Notifications)
                 .HasForeignKey(d => d.CommentId)
+                .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_Notification_Comment");
 
             entity.HasOne(d => d.Creator).WithMany(p => p.NotificationCreators)
@@ -116,6 +125,7 @@ public partial class AppDbContext : DbContext
 
             entity.HasOne(d => d.User).WithMany(p => p.NotificationUsers)
                 .HasForeignKey(d => d.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Notification_User");
         });
 

@@ -18,19 +18,20 @@ public interface IPostService
     Task<bool> ToggleLikeAsync(string postId, string userId);
     Task DeletePostAsync(string postId);
 }
-
 public interface ICommentService
 {
-    Task<List<CommentDto>> GetCommentByPostIdAsync(string postId);
-    Task<string> AddCommentAsync(CreateCommentRequest req);
+    Task<int> DeleteCommentByIdAsync(Guid CommentId);
+    Task<List<CommentDto>> GetCommentByPostIdAsync(Guid postId);
+    Task<CreateCommentResponse> AddCommentAsync(CreateCommentRequest req);
 }
 public interface IFollowService
 {
-   Task<bool> ToggleFlowAsync(string followerId, string targetId);
+   Task<bool> ToggleFlowAsync(Guid followerId, Guid targetId);
+
 
 }
 public interface INotificationService
 {
-    Task<List<NotificationDto>> GetNotificationsByUserIdAsync(string userId);
+    Task<List<NotificationDto>> GetNotificationsByUserIdAsync(Guid userId);
     Task<int> MarkAllreadAsync(string userId);
 }
